@@ -50,6 +50,10 @@ describe('AppLink', () => {
     expect(render('tel:+375291112233')).not.toContain('target=');
   });
 
+  it('does not prefix mailto with a file-like domain as if it were a public file', () => {
+    expect(render('mailto:name@gmail.com')).toContain('href="mailto:name@gmail.com"');
+  });
+
   it('respects an explicit newTab override', () => {
     expect(render('https://example.com', { newTab: false })).not.toContain('target=');
   });

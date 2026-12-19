@@ -23,7 +23,7 @@ export function AppLink({ href, newTab, rel, target, children, ...props }: AppLi
   const useAnchor = isAbsolute || PROTOCOL_URL.test(href) || FILE_URL.test(path);
   const opensNewTab = newTab ?? (isAbsolute || FILE_URL.test(path));
   // Файл из /public: next/link не участвует, basePath подставляем сами
-  const publicFile = FILE_URL.test(path) && !isAbsolute;
+  const publicFile = path.startsWith('/') && !isAbsolute && FILE_URL.test(path);
 
   if (!useAnchor) {
     return (
