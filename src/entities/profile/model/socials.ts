@@ -20,7 +20,7 @@ export const socials: SocialLink[] = [
   },
   {
     name: 'VK',
-    href: 'https://vk.com/sergeyslav',
+    href: 'https://vk.ru/sergeyslav',
     icon: 'vk',
   },
   {
