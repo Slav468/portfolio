@@ -6,6 +6,7 @@ export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
   mobile: 'Mobile',
   design: 'Design',
   api: 'API',
+  tools: 'Tools',
 };
 
 export function getAllProjects(): Project[] {
