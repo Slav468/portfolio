@@ -1,5 +1,7 @@
 import type { SocialLink } from './types';
 
+// Соцсеть без ссылки на профиль в список не входит: карточка «Соцсети»
+// выводит только реальные контакты
 export const socials: SocialLink[] = [
   {
     name: 'Telegram',
@@ -18,17 +20,12 @@ export const socials: SocialLink[] = [
   },
   {
     name: 'VK',
-    href: 'https://vk.com/',
+    href: 'https://vk.com/sergeyslav',
     icon: 'vk',
   },
   {
     name: 'Instagram',
-    href: 'https://www.instagram.com/',
+    href: 'https://www.instagram.com/sergeyskoromnik',
     icon: 'instagram',
-  },
-  {
-    name: 'Facebook',
-    href: 'https://www.facebook.com/',
-    icon: 'facebook',
   },
 ];
