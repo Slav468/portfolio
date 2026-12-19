@@ -17,7 +17,7 @@ describe('projects data', () => {
       expect(p.shortDescription).toBeTruthy();
       expect(Array.isArray(p.stack)).toBe(true);
       expect(p.image).toMatch(/^\//);
-      expect(p.githubUrl).toMatch(/^https:\/\//);
+      if (p.githubUrl) expect(p.githubUrl).toMatch(/^https:\/\//);
       expect(p.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
   });

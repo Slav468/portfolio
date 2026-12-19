@@ -100,6 +100,8 @@
 }
 
 .more {
+  // Без кнопок ссылок (нет публичного репозитория) остаётся прижатым вправо
+  margin-left: auto;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-accent-cyan);

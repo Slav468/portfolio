@@ -61,22 +61,26 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               </ul>
             </section>
 
-            <div className={styles.actions}>
-              <ButtonLink href={githubUrl} variant="outline">
-                Открыть на GitHub
-                <IconSlot size="1.25rem" brand>
-                  <GithubIcon />
-                </IconSlot>
-              </ButtonLink>
-              {demoUrl && (
-                <ButtonLink href={demoUrl} variant="outline">
-                  Посмотреть демо
-                  <IconSlot size="1.25rem">
-                    <ExternalLinkIcon />
-                  </IconSlot>
-                </ButtonLink>
-              )}
-            </div>
+            {(githubUrl || demoUrl) && (
+              <div className={styles.actions}>
+                {githubUrl && (
+                  <ButtonLink href={githubUrl} variant="outline">
+                    Открыть на GitHub
+                    <IconSlot size="1.25rem" brand>
+                      <GithubIcon />
+                    </IconSlot>
+                  </ButtonLink>
+                )}
+                {demoUrl && (
+                  <ButtonLink href={demoUrl} variant="outline">
+                    Посмотреть демо
+                    <IconSlot size="1.25rem">
+                      <ExternalLinkIcon />
+                    </IconSlot>
+                  </ButtonLink>
+                )}
+              </div>
+            )}
           </Reveal>
         </div>
 
