@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { cvLinks, education, experience, profile, profileStats, skills } from '@/entities/profile';
+import { SITE } from '@/shared/config';
 import { AboutPage } from './AboutPage';
 
 const html = renderToStaticMarkup(<AboutPage />);
@@ -32,7 +33,7 @@ describe('AboutPage', () => {
 
   it('renders CV download links that open in a new tab', () => {
     cvLinks.forEach((link) => {
-      expect(html).toContain(`href="${link.href}"`);
+      expect(html).toContain(`href="${SITE.basePath}${link.href}"`);
       expect(html).toContain(esc(link.label));
     });
     expect(html).toContain('target="_blank"');
