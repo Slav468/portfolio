@@ -40,12 +40,14 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
         </ul>
         <div className={styles.footer}>
           <div className={styles.links}>
-            <ButtonLink href={githubUrl} variant="outline" size="sm">
-              GitHub
-              <IconSlot size="1.25rem" brand>
-                <GithubIcon />
-              </IconSlot>
-            </ButtonLink>
+            {githubUrl && (
+              <ButtonLink href={githubUrl} variant="outline" size="sm">
+                GitHub
+                <IconSlot size="1.25rem" brand>
+                  <GithubIcon />
+                </IconSlot>
+              </ButtonLink>
+            )}
             {demoUrl && (
               <ButtonLink href={demoUrl} variant="outline" size="sm">
                 Демо

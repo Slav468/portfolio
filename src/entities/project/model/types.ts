@@ -10,7 +10,9 @@ export interface Project {
   stack: string[];
   /** Путь к обложке относительно /public */
   image: string;
-  githubUrl: string;
+  /** Ссылка на публичный репозиторий; без неё кнопка GitHub не выводится */
+  githubUrl?: string;
+  /** Живое демо; без ссылки кнопка «Демо» не выводится */
   demoUrl?: string;
   featured: boolean;
   /** ISO-дата YYYY-MM-DD */

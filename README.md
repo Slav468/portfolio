@@ -46,7 +46,7 @@ src/
 
 ## Как добавить…
 
-- **Проект:** запись в `src/entities/project/model/projects.ts` — страница и карточка появятся сами.
+- **Проект:** запись в `src/entities/project/model/projects.ts` — страница и карточка появятся сами. `githubUrl` и `demoUrl` необязательны: кнопки выводятся только для заполненных ссылок.
 - **Страницу:** `src/views/<name>/` (ui + model/metadata + index) и тонкий `app/<name>/page.tsx`.
 - **Технологию с иконкой:** SVG в `src/shared/assets/icons/tech/` + строка в `TECH_ICONS` (`shared/ui/tech-icon`).
 
