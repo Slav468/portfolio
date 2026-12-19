@@ -343,7 +343,7 @@ export const projects: Project[] = [
     stack: ['Vite', 'React', 'JSX', 'JavaScript (ES6+)'],
     image: '/images/projects/marvel.jpg',
     githubUrl: 'https://github.com/Slav468/marvel-site',
-    // Демо не даём: публичный API Marvel закрыт, сайт показывает ошибку
+    demoUrl: 'https://slav468.github.io/marvel-site/',
     featured: true,
     createdAt: '2024-11-01',
   },
