@@ -1,12 +1,26 @@
 @use '@/shared/styles/mixins' as *;
 
+// Символ «</>» заглушки: SVG как data URI (CSS-переменные в него не пробрасываются)
+$placeholder-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='white' stroke-opacity='0.34' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16 6 32l16 16'/%3E%3Cpath d='M42 16l16 16-16 16'/%3E%3Cpath d='M36 10 28 54'/%3E%3C/svg%3E");
+
 .cover {
   width: 100%;
   aspect-ratio: 16 / 10;
+  // Слои сверху вниз: скриншот → символ → сетка → градиент. Без файла картинки
+  // верхний слой прозрачен, и остаётся оформленная заглушка без фото.
   background-image:
-    var(--cover-image, none),
+    var(--cover-image, none), $placeholder-code,
+    radial-gradient(circle, rgb(255 255 255 / 14%) 1px, transparent 1.6px),
     linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-purple));
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background-position:
+    center,
+    center,
+    0 0,
+    center;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-size:
+    cover,
+    36%,
+    1.25rem 1.25rem,
+    cover;
 }
