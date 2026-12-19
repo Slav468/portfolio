@@ -52,7 +52,8 @@ describe('profile', () => {
   it('has stats, contacts and socials', () => {
     expect(profileStats.length).toBeGreaterThan(0);
     expect(contacts.length).toBeGreaterThan(0);
-    socials.forEach((social) => expect(social.href).toMatch(/^https:\/\//));
+    // Соцсеть без контакта (ссылка на главную сети) в портфолио не показывается
+    socials.forEach((social) => expect(social.href).toMatch(/^https:\/\/[^/]+\/.+/));
   });
 
   it('has no duplicate ids within lists', () => {
