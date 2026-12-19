@@ -4,6 +4,7 @@ import { formatMonthYear } from '@/shared/lib';
 import {
   Breadcrumbs,
   ButtonLink,
+  Card,
   IconSlot,
   PageHeader,
   PageSection,
@@ -20,8 +21,27 @@ export interface ProjectDetailPageProps {
   project: Project;
 }
 
+/** Абзацы описания разделены в данных пустой строкой */
+export function splitParagraphs(text: string): string[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+}
+
 export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
-  const { title, description, category, createdAt, stack, githubUrl, demoUrl } = project;
+  const {
+    title,
+    description,
+    shortDescription,
+    category,
+    createdAt,
+    stack,
+    features,
+    specs,
+    githubUrl,
+    demoUrl,
+  } = project;
 
   return (
     <PageSection labelledBy="project-title" blobs={0}>
@@ -41,7 +61,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               {formatMonthYear(createdAt)}
             </time>
           </div>
-          <PageHeader titleId="project-title" title={title} description={description} />
+          <PageHeader titleId="project-title" title={title} description={shortDescription} />
         </Reveal>
 
         <div className={styles.content}>
@@ -81,6 +101,42 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 )}
               </div>
             )}
+
+            <section aria-labelledby="project-about-heading">
+              <SectionHeading id="project-about-heading">О проекте</SectionHeading>
+              {splitParagraphs(description).map((paragraph) => (
+                <p key={paragraph} className={styles.paragraph}>
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+          </Reveal>
+        </div>
+
+        <div className={styles.details}>
+          <Reveal className={styles.detailsItem}>
+            <Card as="section" variant="panel" aria-labelledby="project-features-heading">
+              <SectionHeading id="project-features-heading">Что сделано</SectionHeading>
+              <ul className={styles.features}>
+                {features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </Card>
+          </Reveal>
+
+          <Reveal delay={100} className={styles.detailsItem}>
+            <Card as="section" variant="panel" aria-labelledby="project-specs-heading">
+              <SectionHeading id="project-specs-heading">Технические характеристики</SectionHeading>
+              <dl className={styles.specs}>
+                {specs.map(({ label, value }) => (
+                  <div key={label} className={styles.spec}>
+                    <dt className={styles.specLabel}>{label}</dt>
+                    <dd className={styles.specValue}>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Card>
           </Reveal>
         </div>
 
