@@ -20,6 +20,11 @@ basePath `/portfolio` задаётся в одном месте — `SITE.basePa
 `next/link` подставляет его сам только для маршрутов; для адресов файлов из `public/`
 (`<a href>`, `src`, CSS `url()`) нужен `withBasePath()`.
 
+Публикует CI на Linux, и это важно: локальная сборка на Windows в Next 16 раскладывает RSC-файлы
+сегментов по каталогам (`about/__next.about/__PAGE__.txt` вместо плоского имени), из-за чего
+клиентская навигация по такому экспорту даёт 404 и запасный полный запрос
+([next.js#85374](https://github.com/vercel/next.js/issues/85374)).
+
 ## Архитектура (Feature-Sliced Design)
 
 Слой импортирует только нижележащие слои: `app → views → widgets → features → entities → shared`.
