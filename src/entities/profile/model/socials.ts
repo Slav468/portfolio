@@ -10,7 +10,7 @@ export const socials: SocialLink[] = [
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com/in/sergey-scoromnik',
+    href: 'https://www.linkedin.com/in/sergey-scoromnik-7b1882224/',
     icon: 'linkedin',
   },
   {
