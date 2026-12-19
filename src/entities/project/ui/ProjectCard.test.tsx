@@ -11,6 +11,8 @@ const project: Project = {
   description: 'Описание тестового проекта',
   shortDescription: 'Тестовый проект',
   stack: ['HTML5', 'CSS3'],
+  features: ['Тестовая функция'],
+  specs: [{ label: 'Тип', value: 'тестовый проект' }],
   image: '/images/projects/test-project.jpg',
   featured: false,
   createdAt: '2024-01-01',

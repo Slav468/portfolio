@@ -50,6 +50,101 @@
   gap: var(--space-md);
 }
 
+.paragraph {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+
+  & + & {
+    margin-top: var(--space-md);
+  }
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+
+  @include up(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+// Сетка из одной ячейки: карточка внутри растягивается на высоту ряда
+.detailsItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: var(--space-xl);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.6em;
+      left: var(--space-sm);
+      width: 0.5rem;
+      height: 0.5rem;
+      background: var(--color-accent-cyan);
+      border-radius: var(--radius-sm);
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.specs {
+  margin: 0;
+}
+
+.spec {
+  display: grid;
+  // На узких экранах подпись стоит над значением: в две колонки значение дробится на 3–4 строки
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+
+  @include up(md) {
+    grid-template-columns: minmax(7rem, 38%) minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.specLabel {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.specValue {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
 .footer {
   margin-top: var(--space-2xl);
   padding-top: var(--space-xl);
