@@ -7,9 +7,9 @@ export const profileStats: ProfileStat[] = [
     description: 'Коммерческих проектов: лендинги, каталоги, корпоративные сайты',
   },
   {
-    number: '5+',
-    label: 'Практический опыт',
-    description: 'Курсы Udemy/RSSchool, пет-проекты, собственная разработка с 2021 года',
+    number: '3+',
+    label: 'Лет опыта',
+    description: 'Коммерческие проекты с августа 2023, курсы Udemy/RSSSchool — с 2020 года',
   },
   {
     number: '15+',
@@ -19,6 +19,6 @@ export const profileStats: ProfileStat[] = [
   {
     number: '100%',
     label: 'Качество кода',
-    description: 'Чистый код, валидность, A11y, SEO',
+    description: 'Чистый код, тесты, валидность, A11y, SEO',
   },
 ];

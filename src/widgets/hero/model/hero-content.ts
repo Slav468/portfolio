@@ -47,11 +47,10 @@ export const HERO_STATS: readonly HeroStat[] = [
     icon: 'projects',
   },
   {
-    value: '6+',
+    value: '3+',
     label: 'Лет опыта',
-    description: 'С 2019 года в веб-разработке',
+    description: 'Коммерческая разработка с августа 2023 года',
     icon: 'years',
-    trend: { value: '+2 за год', positive: true },
   },
   {
     value: '15+',
