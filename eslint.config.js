@@ -61,6 +61,7 @@ export default [
       '**/*.min.js',
       '.cline/',
       '.faif/',
+      '.zcode/',
     ],
   },
 
