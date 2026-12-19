@@ -1,0 +1,50 @@
+# Публикация портфолио на GitHub Pages: https://slav468.github.io/portfolio
+# В Settings → Pages источник должен быть «GitHub Actions».
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# actions/deploy-pages: чтение репозитория, запись Pages, OIDC-токен
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Одновременных публикаций не должно быть; текущую не отменяем
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:run
+      # next build сам проверяет типы и кладёт static export в out/
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

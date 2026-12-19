@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReactNode } from 'react';
+import { SITE } from '@/shared/config';
 import { AppLink } from './AppLink';
 
 // next/link требует контекст роутера — подменяем обычным якорем
@@ -39,9 +40,18 @@ describe('AppLink', () => {
     expect(html).toContain('target="_blank"');
   });
 
+  it('prefixes public files with the basePath (next/link does it only for routes)', () => {
+    expect(render('/cv.pdf')).toContain(`href="${SITE.basePath}/cv.pdf"`);
+    expect(render('/about')).toContain('href="/about"');
+  });
+
   it('keeps mailto and tel in the same tab', () => {
     expect(render('mailto:a@b.c')).not.toContain('target=');
     expect(render('tel:+375291112233')).not.toContain('target=');
+  });
+
+  it('does not prefix mailto with a file-like domain as if it were a public file', () => {
+    expect(render('mailto:name@gmail.com')).toContain('href="mailto:name@gmail.com"');
   });
 
   it('respects an explicit newTab override', () => {

@@ -3,12 +3,27 @@
 ## Команды
 
 ```bash
-npm run dev         # разработка
-npm run build       # production-сборка
+npm run dev         # разработка — http://localhost:3000/portfolio
+npm run build       # static export в out/ (заодно проверяет типы)
 npm run lint        # ESLint (включая проверку границ FSD-слоёв)
 npm run typecheck   # tsc --noEmit
 npm run test:run    # Vitest, один прогон
 ```
+
+## Публикация (GitHub Pages)
+
+Сайт собирается как static export (`output: 'export'`) и публикуется на https://slav468.github.io/portfolio
+воркфлоу `.github/workflows/deploy-pages.yml` при каждом пуше в `main` (в Settings → Pages источник — «GitHub Actions»).
+`next start` с таким экспортом не работает, поэтому скрипта `start` нет.
+
+basePath `/portfolio` задаётся в одном месте — `SITE.basePath` (`src/shared/config/site.ts`).
+`next/link` подставляет его сам только для маршрутов; для адресов файлов из `public/`
+(`<a href>`, `src`, CSS `url()`) нужен `withBasePath()`.
+
+Публикует CI на Linux, и это важно: локальная сборка на Windows в Next 16 раскладывает RSC-файлы
+сегментов по каталогам (`about/__next.about/__PAGE__.txt` вместо плоского имени), из-за чего
+клиентская навигация по такому экспорту даёт 404 и запасный полный запрос
+([next.js#85374](https://github.com/vercel/next.js/issues/85374)).
 
 ## Архитектура (Feature-Sliced Design)
 

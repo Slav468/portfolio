@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { AnchorHTMLAttributes } from 'react';
+import { withBasePath } from '@/shared/config';
 
 export interface AppLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   href: string;
@@ -21,6 +22,8 @@ export function AppLink({ href, newTab, rel, target, children, ...props }: AppLi
   const isAbsolute = ABSOLUTE_URL.test(href);
   const useAnchor = isAbsolute || PROTOCOL_URL.test(href) || FILE_URL.test(path);
   const opensNewTab = newTab ?? (isAbsolute || FILE_URL.test(path));
+  // Файл из /public: next/link не участвует, basePath подставляем сами
+  const publicFile = path.startsWith('/') && !isAbsolute && FILE_URL.test(path);
 
   if (!useAnchor) {
     return (
@@ -32,7 +35,7 @@ export function AppLink({ href, newTab, rel, target, children, ...props }: AppLi
 
   return (
     <a
-      href={href}
+      href={publicFile ? withBasePath(href) : href}
       target={target ?? (opensNewTab ? '_blank' : undefined)}
       rel={rel ?? (opensNewTab ? 'noopener noreferrer' : undefined)}
       {...props}
