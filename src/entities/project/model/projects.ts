@@ -1202,6 +1202,77 @@ export const projects: Project[] = [
     createdAt: '2023-02-07',
   },
   {
+    id: '35',
+    title: 'Plants — лендинг о растениях',
+    slug: 'plants',
+    category: 'web',
+    description:
+      'Учебный лендинг «Plants» о растениях и уходе за садом: приветственный блок, о компании, услуги с фильтром по категориям, цены и контакты по городам.' +
+      '\n\n' +
+      'Интерактив написан на чистом JavaScript: бургер-меню, фильтр услуг и аккордеон цен. Вёрстка на чистом CSS с БЭМ-неймингом классов, шрифты Inika подключены локально.',
+    shortDescription: 'Учебный лендинг о растениях: услуги, цены, контакты.',
+    stack: ['HTML5', 'CSS3', 'BEM', 'JavaScript (ES6+)'],
+    features: [
+      'Фильтр услуг по категориям «сад», «газон», «посадка»: активная кнопка подсвечивается, лишние карточки размываются',
+      'Аккордеон цен из трёх блоков с раскрытием по клику',
+      'Бургер-меню на JS: переключение классов, закрытие по клику на пункт меню',
+      'Секции: приветствие, о компании, услуги, цены, контакты с карточками городов',
+      'БЭМ-нейминг классов, чистый CSS без препроцессора',
+      'Локальные шрифты Inika в woff и woff2',
+    ],
+    specs: [
+      { label: 'Тип', value: 'лендинг, 1 страница' },
+      { label: 'Адаптивность', value: '1175, 768, 650, 380 px' },
+      { label: 'Препроцессор', value: 'нет, чистый CSS' },
+      { label: 'Вёрстка', value: 'flex' },
+      { label: 'Скрипты', value: 'чистый JS: меню, фильтр услуг, аккордеон' },
+      { label: 'Сборка', value: 'нет' },
+      { label: 'Шрифты', value: 'Inika, локально' },
+    ],
+    image: '/images/projects/plants.jpg',
+    githubUrl: 'https://github.com/Slav468/Slav468/tree/main/portfolio/plants',
+    demoUrl: 'https://slav468.github.io/Slav468/portfolio/plants/index.html',
+    featured: false,
+    createdAt: '2023-02-07',
+  },
+  {
+    id: '36',
+    title: 'Pulse — лендинг подбора пульсометра',
+    slug: 'pulse',
+    category: 'web',
+    description:
+      'Учебный лендинг «Pulse» — подбор пульсометров под уровень подготовки: преимущества, консультация, каталог из шести моделей и слайдер отзывов.' +
+      '\n\n' +
+      'Модальные окна консультации и заказа с подстановкой названия модели, формы с валидацией на jQuery Validate и маской телефона, отправка AJAX-запросом в PHP-обработчик на PHPMailer (в репозитории папка mailer). Карусель отзывов — на Slick.',
+    shortDescription: 'Учебный лендинг пульсометров: каталог, модальные окна, формы.',
+    stack: ['HTML5', 'CSS3', 'jQuery', 'Slick', 'JavaScript (ES6+)'],
+    features: [
+      'Слайдер отзывов на Slick с собственными стрелками',
+      'Модальные окна: консультация, заказ с подстановкой названия модели из карточки, благодарность после отправки',
+      'Валидация трёх форм на jQuery Validate и маска телефона',
+      'AJAX-отправка форм в PHP-обработчик на PHPMailer (папка mailer)',
+      'Каталог из шести пульсометров с кнопками заказа',
+      'БЭМ-нейминг классов',
+    ],
+    specs: [
+      { label: 'Тип', value: 'лендинг, 1 страница из пяти секций' },
+      { label: 'Адаптивность', value: '1650 и 1200 px' },
+      {
+        label: 'Скрипты',
+        value:
+          'jQuery: Slick, Validate, Masked Input; WOW.js подключена, в разметке не используется',
+      },
+      { label: 'Формы', value: '3 формы, AJAX в mailer/smart.php (PHPMailer)' },
+      { label: 'Сборка', value: 'в репозитории только собранные файлы (style.min.css)' },
+      { label: 'Шрифты', value: 'Museo Sans Cyrl, Roboto' },
+    ],
+    image: '/images/projects/pulse.jpg',
+    githubUrl: 'https://github.com/Slav468/Slav468/tree/main/portfolio/pulse',
+    demoUrl: 'https://slav468.github.io/Slav468/portfolio/pulse/index.html',
+    featured: false,
+    createdAt: '2023-02-07',
+  },
+  {
     id: '12',
     title: 'Первый блин комом!',
     slug: 'first-pancake',
