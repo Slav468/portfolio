@@ -14,6 +14,9 @@ export interface ProjectGridProps {
 }
 
 const STAGGER_MS = 80;
+// Каскад считается внутри ряда: карточка, появившаяся в зоне видимости одна,
+// не должна ждать задержки карточек выше по странице
+const MAX_COLUMNS = 3;
 
 export function ProjectGrid({
   projects,
@@ -28,7 +31,7 @@ export function ProjectGrid({
         return (
           <Reveal
             key={project.id}
-            delay={index * STAGGER_MS}
+            delay={(index % MAX_COLUMNS) * STAGGER_MS}
             className={cx(styles.item, wide && styles.wide)}
           >
             <ProjectCard project={project} featured={wide} />
