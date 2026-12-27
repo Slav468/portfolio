@@ -18,7 +18,7 @@ const esc = (text: string) =>
 describe('AboutPage', () => {
   it('renders the page heading and profile name', () => {
     expect(html).toContain('Обо мне');
-    expect(html).toContain(profile.fullName);
+    expect(html).toContain(profile.shortName);
   });
 
   it('renders every experience, education and skill group', () => {

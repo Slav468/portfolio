@@ -11,6 +11,19 @@
   margin-bottom: 0;
 }
 
+// Заголовок с текстом слева и карточкой профиля с фото справа
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: var(--space-xl);
+  }
+}
+
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

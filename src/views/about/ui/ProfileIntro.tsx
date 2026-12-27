@@ -1,4 +1,4 @@
-import { IconSlot, UserIcon } from '@/shared/ui';
+import { Card, IconSlot, UserIcon } from '@/shared/ui';
 import { withBasePath } from '@/shared/config';
 import styles from './profile-intro.module.scss';
 
@@ -10,9 +10,10 @@ export interface ProfileIntroProps {
   photo?: string;
 }
 
+/** Карточка профиля на «Обо мне»: фото, имя, роль и локация. */
 export function ProfileIntro({ name, role, location, photo }: ProfileIntroProps) {
   return (
-    <div className={styles.intro}>
+    <Card as="div" variant="panel" className={styles.intro}>
       {photo ? (
         <img
           className={styles.photo}
@@ -23,16 +24,13 @@ export function ProfileIntro({ name, role, location, photo }: ProfileIntroProps)
           loading="lazy"
         />
       ) : (
-        <IconSlot size="2rem" className={styles.avatar}>
+        <IconSlot size="3.5rem" className={styles.avatar}>
           <UserIcon />
         </IconSlot>
       )}
-      <div className={styles.text}>
-        <h2 className={styles.name}>{name}</h2>
-        <p className={styles.role}>
-          {role} · {location}
-        </p>
-      </div>
-    </div>
+      <h2 className={styles.name}>{name}</h2>
+      <p className={styles.role}>{role}</p>
+      <p className={styles.location}>{location}</p>
+    </Card>
   );
 }
