@@ -41,7 +41,9 @@ export function HeroSection() {
         />
 
         <div className={styles.content}>
-          <Reveal className={styles.text}>
+          {/* Текст и CTA без Reveal: это LCP первого экрана, JS-гейт видимости
+              давал секунды render delay до гидрации */}
+          <div className={styles.text}>
             <span className={styles.kicker}>{kicker}</span>
             <h1 id="hero-title" className={styles.title}>
               <span className={styles.accent}>{'< '}</span>
@@ -49,9 +51,9 @@ export function HeroSection() {
               <span className={styles.accent}>{' />'}</span>
             </h1>
             <p className={styles.description}>{description}</p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100} className={styles.cta}>
+          <div className={styles.cta}>
             <ButtonLink href={primaryCta.href} size="lg">
               {primaryCta.label}
             </ButtonLink>
@@ -61,7 +63,7 @@ export function HeroSection() {
                 <GithubIcon />
               </IconSlot>
             </ButtonLink>
-          </Reveal>
+          </div>
 
           <div className={styles.stats}>
             {HERO_STATS.map((stat, index) => (

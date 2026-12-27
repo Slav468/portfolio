@@ -13,14 +13,16 @@ export interface ProjectCardProps {
   project: Project;
   /** Широкая карточка (обложка 21:9 на десктопе) */
   featured?: boolean;
+  /** Карточка в первом экране: обложка без lazy-loading */
+  priority?: boolean;
 }
 
-export function ProjectCard({ project, featured = false }: ProjectCardProps) {
+export function ProjectCard({ project, featured = false, priority = false }: ProjectCardProps) {
   const { title, shortDescription, stack, githubUrl, demoUrl, slug, category } = project;
 
   return (
     <article className={cx(styles.card, featured && styles.featured)}>
-      <ProjectCover project={project} className={styles.cover} />
+      <ProjectCover project={project} className={styles.cover} priority={priority} />
       <Tag variant="solid" size="sm" className={styles.badge}>
         {PROJECT_CATEGORY_LABELS[category]}
       </Tag>

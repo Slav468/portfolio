@@ -27,8 +27,9 @@ export function AboutPage() {
   return (
     <PageSection labelledBy="about-heading" blobs={3} className={styles.section}>
       <div className={styles.stack}>
-        <Reveal>
-          <Card as="section" variant="panel" className={styles.heroCard} aria-labelledby="about-heading">
+        {/* Хиро-карточка без Reveal: внутри LCP-фото, а JS-гейт на видимость
+            добавлял ~6с render delay до гидрации */}
+        <Card as="section" variant="panel" className={styles.heroCard} aria-labelledby="about-heading">
             <div className={styles.heroContent}>
               <PageHeader
                 titleId="about-heading"
@@ -45,7 +46,7 @@ export function AboutPage() {
 
               <div className={styles.aboutGrid}>
                 <div className={styles.aboutCol}>
-                  <h3 className={styles.aboutHeading}>Мои инструменты</h3>
+                  <h2 className={styles.aboutHeading}>Мои инструменты</h2>
                   <ul className={styles.aboutList}>
                     {profile.about.tools.map((item) => (
                       <li key={item}>{item}</li>
@@ -53,7 +54,7 @@ export function AboutPage() {
                   </ul>
                 </div>
                 <div className={styles.aboutCol}>
-                  <h3 className={styles.aboutHeading}>Что важно для меня</h3>
+                  <h2 className={styles.aboutHeading}>Что важно для меня</h2>
                   <ul className={styles.aboutList}>
                     {profile.about.values.map((item) => (
                       <li key={item}>{item}</li>
@@ -78,7 +79,7 @@ export function AboutPage() {
                     alt=""
                     width={640}
                     height={640}
-                    loading="lazy"
+                    fetchPriority="high"
                   />
                 </picture>
               ) : (
@@ -89,8 +90,7 @@ export function AboutPage() {
               <h2 className={styles.heroName}>{profile.shortName}</h2>
               <p className={styles.heroLocation}>{profile.location}</p>
             </div>
-          </Card>
-        </Reveal>
+        </Card>
 
         <Reveal>
           <AboutStats stats={getStats()} />

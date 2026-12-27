@@ -8,6 +8,7 @@
 .copyright {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--color-text-muted);
+  // muted не проходит контраст (Lighthouse color-contrast) — берём secondary
+  color: var(--color-text-secondary);
   text-align: center;
 }

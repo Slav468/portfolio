@@ -66,7 +66,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
         <div className={styles.content}>
           <Reveal>
-            <ProjectCover project={project} className={styles.cover} />
+            <ProjectCover project={project} className={styles.cover} priority />
           </Reveal>
 
           <Reveal delay={100} className={styles.info}>

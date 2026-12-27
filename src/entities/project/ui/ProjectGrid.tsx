@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Reveal } from '@/shared/ui';
 import { cx } from '@/shared/lib';
 import type { Project } from '../model/types';
@@ -10,6 +11,8 @@ export interface ProjectGridProps {
   columns?: 1 | 2 | 3;
   /** Растягивать избранные проекты на две колонки */
   emphasizeFeatured?: boolean;
+  /** Обложки первых N карточек грузятся сразу (первый экран) */
+  eagerCount?: number;
   className?: string;
 }
 
@@ -22,20 +25,30 @@ export function ProjectGrid({
   projects,
   columns,
   emphasizeFeatured = true,
+  eagerCount = 0,
   className,
 }: ProjectGridProps) {
   return (
     <section className={cx(styles.grid, columns && styles[`cols${columns}`], className)}>
       {projects.map((project, index) => {
         const wide = emphasizeFeatured && project.featured;
-        return (
-          <Reveal
-            key={project.id}
-            delay={(index % MAX_COLUMNS) * STAGGER_MS}
-            className={cx(styles.item, wide && styles.wide)}
-          >
+        const priority = index < eagerCount;
+        const itemClass = cx(styles.item, wide && styles.wide);
+        // Приоритетные карточки (первый экран) — без Reveal: обложка — LCP,
+        // JS-гейт видимости задерживал её отрисовку до гидрации
+        const item = priority ? (
+          <div className={itemClass}>
+            <ProjectCard project={project} featured={wide} priority />
+          </div>
+        ) : (
+          <Reveal key={project.id} delay={(index % MAX_COLUMNS) * STAGGER_MS} className={itemClass}>
             <ProjectCard project={project} featured={wide} />
           </Reveal>
+        );
+        return (
+          <Fragment key={project.id}>
+            {item}
+          </Fragment>
         );
       })}
     </section>

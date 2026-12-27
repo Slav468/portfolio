@@ -27,7 +27,9 @@ export function AppLink({ href, newTab, rel, target, children, ...props }: AppLi
 
   if (!useAnchor) {
     return (
-      <Link href={href} rel={rel} target={target} {...props}>
+      // prefetch выключен: в статическом экспорте RSC-пейлоады не
+      // экспортируются, префетч даёт 404 в консоли у каждого посетителя
+      <Link href={href} prefetch={false} rel={rel} target={target} {...props}>
         {children}
       </Link>
     );

@@ -33,7 +33,7 @@ export function Header() {
       )}
     >
       <div className={styles.wrapper}>
-        <Link href={ROUTES.home} className={styles.logoLink} aria-label="На главную">
+        <Link href={ROUTES.home} prefetch={false} className={styles.logoLink} aria-label="На главную">
           <span className={styles.logoIcon}>
             <CodeIcon />
           </span>
@@ -48,6 +48,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
+              prefetch={false}
               className={styles.navLink}
               aria-current={isActiveLink(pathname, link.href) ? 'page' : undefined}
             >

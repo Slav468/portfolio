@@ -9,7 +9,11 @@ export function HomePage() {
     <>
       <Container>
         <HeroSection />
-        <ProjectGrid projects={getFeaturedProjects(FEATURED_COUNT)} emphasizeFeatured={false} />
+        <ProjectGrid
+          projects={getFeaturedProjects(FEATURED_COUNT)}
+          emphasizeFeatured={false}
+          eagerCount={FEATURED_COUNT}
+        />
       </Container>
     </>
   );
