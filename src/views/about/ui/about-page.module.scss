@@ -11,34 +11,133 @@
   margin-bottom: 0;
 }
 
-// Заголовок с текстом слева и карточкой профиля с фото справа
-.introGrid {
+// Хиро-карточка: фото с именем слева, текст справа.
+// В DOM контент первый (h1 раньше h2), слева фото раскладывается грид-областями
+.heroCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'photo'
+    'content';
+  gap: var(--space-xl);
+  padding: var(--space-xl);
+
+  @include up(lg) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-areas:
+      'photo content';
+    gap: var(--space-2xl);
+    padding: var(--space-2xl);
+    align-items: start;
+  }
+}
+
+.heroContent {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.lead {
+  margin: 0;
+  max-width: 72rem;
+  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+// Списки «инструменты» и «важно» — в две колонки на средних экранах и шире
+.aboutGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-lg);
-  align-items: start;
 
-  @include up(lg) {
-    grid-template-columns: minmax(0, 1fr) 18rem;
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-xl);
   }
 }
 
-// Текст представления: на широких экранах — в две колонки, чтобы
-// строка заполнялась целиком и рядом с карточкой не оставалось пустоты
-.bio {
-  margin: 0;
-  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-  white-space: pre-line;
+.aboutCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
 
-  @include up(xl) {
-    column-count: 2;
-    column-gap: var(--space-2xl);
-    column-rule: 1px solid var(--color-border);
-    column-fill: balance;
+.aboutHeading {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-cyan);
+}
+
+.aboutList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+
+  li {
+    padding-left: 1.1rem;
+    position: relative;
+
+    &::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent-cyan);
+    }
   }
+}
+
+.heroPhotoCol {
+  grid-area: photo;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.heroPhoto {
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 1.5rem accent(40%);
+  margin-bottom: var(--space-sm);
+}
+
+.heroAvatar {
+  @include gradient-bg;
+  box-sizing: content-box;
+  padding: 1.5rem;
+  color: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 1.5rem accent(40%);
+  margin-bottom: var(--space-sm);
+}
+
+.heroName {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.heroLocation {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
 }
 
 .columns {

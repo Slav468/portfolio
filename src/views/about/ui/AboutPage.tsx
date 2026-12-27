@@ -8,11 +8,11 @@ import {
   skills,
 } from '@/entities/profile';
 import { DownloadCvButtons } from '@/features/download-cv';
-import { PageHeader, PageSection, Reveal } from '@/shared/ui';
+import { withBasePath } from '@/shared/config';
+import { Card, IconSlot, PageHeader, PageSection, Reveal, UserIcon } from '@/shared/ui';
 import { AboutStats } from './AboutStats';
 import { EducationSection } from './EducationSection';
 import { ExperienceSection } from './ExperienceSection';
-import { ProfileIntro } from './ProfileIntro';
 import { SkillsSection } from './SkillsSection';
 import styles from './about-page.module.scss';
 
@@ -28,28 +28,61 @@ export function AboutPage() {
     <PageSection labelledBy="about-heading" blobs={3}>
       <div className={styles.stack}>
         <Reveal>
-          <PageHeader
-            titleId="about-heading"
-            kicker={profile.role}
-            title="Обо мне"
-            className={styles.header}
-          />
+          <Card as="section" variant="panel" className={styles.heroCard} aria-labelledby="about-heading">
+            <div className={styles.heroContent}>
+              <PageHeader
+                titleId="about-heading"
+                kicker={profile.role}
+                title="Обо мне"
+                className={styles.header}
+              />
+
+              {profile.about.lead.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className={styles.lead}>
+                  {paragraph}
+                </p>
+              ))}
+
+              <div className={styles.aboutGrid}>
+                <div className={styles.aboutCol}>
+                  <h3 className={styles.aboutHeading}>Мои инструменты</h3>
+                  <ul className={styles.aboutList}>
+                    {profile.about.tools.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className={styles.aboutCol}>
+                  <h3 className={styles.aboutHeading}>Что важно для меня</h3>
+                  <ul className={styles.aboutList}>
+                    {profile.about.values.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.heroPhotoCol}>
+              {profile.photo ? (
+                <img
+                  className={styles.heroPhoto}
+                  src={withBasePath(profile.photo)}
+                  alt=""
+                  width={320}
+                  height={320}
+                  loading="lazy"
+                />
+              ) : (
+                <IconSlot size="3.5rem" className={styles.heroAvatar}>
+                  <UserIcon />
+                </IconSlot>
+              )}
+              <h2 className={styles.heroName}>{profile.shortName}</h2>
+              <p className={styles.heroLocation}>{profile.location}</p>
+            </div>
+          </Card>
         </Reveal>
-
-        <div className={styles.introGrid}>
-          <Reveal>
-            <p className={styles.bio}>{profile.bio}</p>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <ProfileIntro
-              name={profile.shortName}
-              role={profile.role}
-              location={profile.location}
-              photo={profile.photo}
-            />
-          </Reveal>
-        </div>
 
         <Reveal>
           <AboutStats stats={getStats()} />

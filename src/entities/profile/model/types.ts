@@ -49,16 +49,26 @@ export interface SocialLink {
   icon: SocialIconName;
 }
 
+/** Развёрнутый блок «Обо мне»: абзацы и списки отдельно — для вёрстки хиро-карточки */
+export interface ProfileAbout {
+  /** Абзацы-лид */
+  lead: string[];
+  /** Список «Мои инструменты» */
+  tools: string[];
+  /** Список «Что важно для меня» */
+  values: string[];
+}
+
 export interface Profile {
   fullName: string;
   /** Имя и фамилия — для заголовков, футера, метаданных */
   shortName: string;
   role: string;
   location: string;
-  /** Фото в /public — для блока представления на «Обо мне» */
+  /** Фото в /public — для хиро-карточки на «Обо мне» */
   photo?: string;
   /** Краткое представление (страница «Контакты») */
   summary: string;
-  /** Полное описание (страница «Обо мне») */
-  bio: string;
+  /** Развёрнутый блок «Обо мне» */
+  about: ProfileAbout;
 }

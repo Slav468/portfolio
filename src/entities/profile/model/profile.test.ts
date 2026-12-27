@@ -15,7 +15,12 @@ describe('profile', () => {
     expect(profile.fullName).toBe('Скоромник Сергей Николаевич');
     expect(profile.role).toBe('Frontend-разработчик');
     expect(profile.location).toBeTruthy();
-    expect(profile.bio.startsWith(profile.summary)).toBe(true);
+    expect(profile.about.lead.length).toBeGreaterThan(0);
+    expect(profile.about.tools.length).toBeGreaterThan(0);
+    expect(profile.about.values.length).toBeGreaterThan(0);
+    profile.about.lead.concat(profile.about.tools, profile.about.values).forEach((line) => {
+      expect(line).toBeTruthy();
+    });
   });
 
   it('each experience entry has all fields', () => {
