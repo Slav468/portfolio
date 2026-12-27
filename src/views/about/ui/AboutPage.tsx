@@ -1,3 +1,4 @@
+import { projects } from '@/entities/project';
 import {
   cvLinks,
   education,
@@ -14,6 +15,13 @@ import { ExperienceSection } from './ExperienceSection';
 import { ProfileIntro } from './ProfileIntro';
 import { SkillsSection } from './SkillsSection';
 import styles from './about-page.module.scss';
+
+/** Число проектов — фактическое по портфолио, как в hero на главной. */
+function getStats(): typeof profileStats {
+  return profileStats.map((stat) =>
+    stat.label === 'Проектов' ? { ...stat, number: `${projects.length}+` } : stat,
+  );
+}
 
 export function AboutPage() {
   return (
@@ -34,7 +42,7 @@ export function AboutPage() {
         </Reveal>
 
         <Reveal>
-          <AboutStats stats={profileStats} />
+          <AboutStats stats={getStats()} />
         </Reveal>
 
         <div className={styles.columns}>

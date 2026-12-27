@@ -2,9 +2,10 @@ import type { ProfileStat } from './types';
 
 export const profileStats: ProfileStat[] = [
   {
+    // Число подставляется фактическое — в AboutPage по массиву проектов портфолио
     number: '10+',
     label: 'Проектов',
-    description: 'Коммерческих проектов: лендинги, каталоги, корпоративные сайты',
+    description: 'В портфолио: коммерческие и личные проекты',
   },
   {
     number: '3,5',
