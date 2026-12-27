@@ -1,5 +1,11 @@
 @use '@/shared/styles/mixins' as *;
 
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .list {
   display: flex;
   flex-wrap: wrap;
@@ -40,4 +46,13 @@
   &:focus-visible {
     @include focus-ring;
   }
+}
+
+// Подпись прижата к низу карточки: заполняет пустоту под иконками
+.note {
+  margin: auto 0 0;
+  padding-top: var(--space-md);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
 }
