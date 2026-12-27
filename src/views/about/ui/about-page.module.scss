@@ -1,5 +1,10 @@
 @use '@/shared/styles/mixins' as *;
 
+// Плотнее к шапке: у хиро-карточки свой внутренний отступ
+.section {
+  padding-top: var(--space-md);
+}
+
 // Вертикальный ритм между блоками страницы
 .stack {
   display: flex;

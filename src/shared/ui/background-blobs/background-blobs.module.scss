@@ -9,6 +9,22 @@
   overflow: hidden;
   pointer-events: none;
   border-radius: inherit;
+
+  // Пятна у краёв срезаются слоем — маска делает появление плавным, без резкой грани
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--space-2xl),
+    black calc(100% - var(--space-2xl)),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--space-2xl),
+    black calc(100% - var(--space-2xl)),
+    transparent
+  );
 }
 
 .blob {

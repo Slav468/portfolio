@@ -25,7 +25,7 @@ function getStats(): typeof profileStats {
 
 export function AboutPage() {
   return (
-    <PageSection labelledBy="about-heading" blobs={3}>
+    <PageSection labelledBy="about-heading" blobs={3} className={styles.section}>
       <div className={styles.stack}>
         <Reveal>
           <Card as="section" variant="panel" className={styles.heroCard} aria-labelledby="about-heading">
