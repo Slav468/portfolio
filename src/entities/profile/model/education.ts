@@ -1,11 +1,7 @@
 import type { EducationItem } from './types';
 
+// От свежих к старым — как в резюме
 export const education: EducationItem[] = [
-  {
-    id: 'edu-1',
-    course: 'ЧИУП — Высшее образование',
-    year: 2011,
-  },
   {
     id: 'edu-2',
     course: 'Udemy — Полный курс по современному TypeScript',
@@ -40,5 +36,10 @@ export const education: EducationItem[] = [
     id: 'edu-8',
     course: 'Udemy — Web-разработчик 2021',
     year: 2021,
+  },
+  {
+    id: 'edu-1',
+    course: 'ЧИУП — Высшее образование',
+    year: 2011,
   },
 ];
