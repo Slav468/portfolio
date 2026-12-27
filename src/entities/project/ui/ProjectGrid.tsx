@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Reveal } from '@/shared/ui';
+import { REVEAL_STAGGER_MS, Reveal } from '@/shared/ui';
 import { cx } from '@/shared/lib';
 import type { Project } from '../model/types';
 import { ProjectCard } from './ProjectCard';
@@ -16,7 +16,6 @@ export interface ProjectGridProps {
   className?: string;
 }
 
-const STAGGER_MS = 80;
 // Каскад считается внутри ряда: карточка, появившаяся в зоне видимости одна,
 // не должна ждать задержки карточек выше по странице
 const MAX_COLUMNS = 3;
@@ -41,7 +40,11 @@ export function ProjectGrid({
             <ProjectCard project={project} featured={wide} priority />
           </div>
         ) : (
-          <Reveal key={project.id} delay={(index % MAX_COLUMNS) * STAGGER_MS} className={itemClass}>
+          <Reveal
+            key={project.id}
+            delay={(index % MAX_COLUMNS) * REVEAL_STAGGER_MS}
+            className={itemClass}
+          >
             <ProjectCard project={project} featured={wide} />
           </Reveal>
         );

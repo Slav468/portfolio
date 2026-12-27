@@ -9,7 +9,15 @@ import {
 } from '@/entities/profile';
 import { DownloadCvButtons } from '@/features/download-cv';
 import { withBasePath } from '@/shared/config';
-import { Card, IconSlot, PageHeader, PageSection, Reveal, UserIcon } from '@/shared/ui';
+import {
+  Card,
+  IconSlot,
+  PageHeader,
+  PageSection,
+  REVEAL_STAGGER_MS,
+  Reveal,
+  UserIcon,
+} from '@/shared/ui';
 import { AboutStats } from './AboutStats';
 import { EducationSection } from './EducationSection';
 import { ExperienceSection } from './ExperienceSection';
@@ -100,7 +108,7 @@ export function AboutPage() {
           <Reveal>
             <ExperienceSection items={experience} />
           </Reveal>
-          <Reveal delay={100}>
+          <Reveal delay={REVEAL_STAGGER_MS}>
             <EducationSection items={education} />
           </Reveal>
         </div>

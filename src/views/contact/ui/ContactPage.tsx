@@ -1,6 +1,6 @@
 import { contacts, profile, socials } from '@/entities/profile';
 import { ROUTES } from '@/shared/config';
-import { ButtonLink, PageHeader, PageSection, Reveal } from '@/shared/ui';
+import { REVEAL_STAGGER_MS, ButtonLink, PageHeader, PageSection, Reveal } from '@/shared/ui';
 import { ContactCtaCard } from './ContactCtaCard';
 import { ContactsCard } from './ContactsCard';
 import { ResumeCard } from './ResumeCard';
@@ -17,26 +17,25 @@ const CONTACT_DESCRIPTION =
 export function ContactPage() {
   return (
     <PageSection labelledBy="contact-heading" blobs={2}>
-      <Reveal>
-        <PageHeader
-          titleId="contact-heading"
-          kicker={profile.role}
-          title="Контакты"
-          description={CONTACT_DESCRIPTION}
-        />
-      </Reveal>
+      {/* Заголовок первого экрана — без Reveal, как на других страницах */}
+      <PageHeader
+        titleId="contact-heading"
+        kicker={profile.role}
+        title="Контакты"
+        description={CONTACT_DESCRIPTION}
+      />
 
       <div className={styles.grid}>
         <Reveal>
           <ContactsCard items={contacts} />
         </Reveal>
-        <Reveal delay={100}>
+        <Reveal delay={REVEAL_STAGGER_MS}>
           <SocialsCard items={socials} />
         </Reveal>
-        <Reveal delay={200}>
+        <Reveal delay={REVEAL_STAGGER_MS * 2}>
           <ContactCtaCard />
         </Reveal>
-        <Reveal delay={300}>
+        <Reveal delay={REVEAL_STAGGER_MS * 3}>
           <ResumeCard />
         </Reveal>
       </div>

@@ -8,6 +8,7 @@ import {
   IconSlot,
   PageHeader,
   PageSection,
+  REVEAL_STAGGER_MS,
   Reveal,
   SectionHeading,
   Tag,
@@ -54,22 +55,18 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           ]}
         />
 
-        <Reveal>
-          <div className={styles.meta}>
-            <Tag variant="accent">{PROJECT_CATEGORY_LABELS[category]}</Tag>
-            <time className={styles.date} dateTime={createdAt}>
-              {formatMonthYear(createdAt)}
-            </time>
-          </div>
-          <PageHeader titleId="project-title" title={title} description={shortDescription} />
-        </Reveal>
+        {/* Заголовок и обложка — LCP первого экрана, без Reveal (как на других страницах) */}
+        <div className={styles.meta}>
+          <Tag variant="accent">{PROJECT_CATEGORY_LABELS[category]}</Tag>
+          <time className={styles.date} dateTime={createdAt}>
+            {formatMonthYear(createdAt)}
+          </time>
+        </div>
+        <PageHeader titleId="project-title" title={title} description={shortDescription} />
 
         <div className={styles.content}>
-          <Reveal>
-            <ProjectCover project={project} className={styles.cover} priority />
-          </Reveal>
-
-          <Reveal delay={100} className={styles.info}>
+          <ProjectCover project={project} className={styles.cover} priority />
+          <Reveal delay={REVEAL_STAGGER_MS} className={styles.info}>
             <section aria-labelledby="project-stack-heading">
               <SectionHeading id="project-stack-heading">Используемые технологии</SectionHeading>
               <ul className={styles.stack}>
@@ -125,7 +122,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             </Card>
           </Reveal>
 
-          <Reveal delay={100} className={styles.detailsItem}>
+          <Reveal delay={REVEAL_STAGGER_MS} className={styles.detailsItem}>
             <Card as="section" variant="panel" aria-labelledby="project-specs-heading">
               <SectionHeading id="project-specs-heading">Технические характеристики</SectionHeading>
               <dl className={styles.specs}>

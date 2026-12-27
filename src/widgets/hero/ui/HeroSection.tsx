@@ -8,6 +8,7 @@ import {
   CodeIcon,
   FloatingIcons,
   IconSlot,
+  REVEAL_STAGGER_MS,
   Reveal,
   StatCard,
   TechIcon,
@@ -23,8 +24,6 @@ const STAT_ICONS: Record<HeroStatIcon, ReactNode> = {
   tech: <CodeIcon />,
   apps: <BriefcaseIcon />,
 };
-
-const STAT_STAGGER_MS = 150;
 
 export function HeroSection() {
   const { kicker, title, description, primaryCta, githubCta } = HERO_CONTENT;
@@ -67,7 +66,7 @@ export function HeroSection() {
 
           <div className={styles.stats}>
             {HERO_STATS.map((stat, index) => (
-              <Reveal key={stat.label} delay={index * STAT_STAGGER_MS}>
+              <Reveal key={stat.label} delay={index * REVEAL_STAGGER_MS}>
                 <StatCard
                   value={stat.value}
                   label={stat.label}

@@ -16,7 +16,7 @@ export { IconSlot, type IconSlotProps } from './icon-slot';
 export * from './icons';
 export { PageHeader, type PageHeaderProps } from './page-header';
 export { PageSection, type PageSectionProps } from './page-section';
-export { Reveal, type RevealProps } from './reveal';
+export { REVEAL_STAGGER_MS, Reveal, type RevealProps } from './reveal';
 export { SectionHeading, type SectionHeadingProps } from './section-heading';
 export { SkipLink } from './skip-link';
 export { StatCard, type StatCardProps, type StatTrend } from './stat-card';
