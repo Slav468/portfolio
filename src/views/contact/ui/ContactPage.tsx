@@ -7,6 +7,13 @@ import { ResumeCard } from './ResumeCard';
 import { SocialsCard } from './SocialsCard';
 import styles from './contact-page.module.scss';
 
+// Свой текст страницы: SEO-ключи «связаться», «нанять frontend-разработчика»
+// и наводка на резюме в карточке ниже. profile.summary — не дублируем приветствие.
+const CONTACT_DESCRIPTION =
+  'Обсудим проект или задачу? Напишите в Telegram или на почту — отвечаю каждый день. ' +
+  'Резюме в PDF — в карточке ниже, телефон — для прямого разговора. ' +
+  'Открыт к коммерческим проектам и предложениям.';
+
 export function ContactPage() {
   return (
     <PageSection labelledBy="contact-heading" blobs={2}>
@@ -15,7 +22,7 @@ export function ContactPage() {
           titleId="contact-heading"
           kicker={profile.role}
           title="Контакты"
-          description={profile.summary}
+          description={CONTACT_DESCRIPTION}
         />
       </Reveal>
 
