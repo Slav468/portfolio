@@ -4,7 +4,9 @@
   flex-direction: column;
   gap: var(--space-2xl);
   width: 100%;
-  padding-block: var(--space-xl) var(--space-2xl);
+  // Отступы плавно растут с шириной экрана: от токенов-минимумов до максимумов
+  padding-block: clamp(var(--space-md), 1.5vw + 0.5rem, var(--space-xl))
+    clamp(var(--space-lg), 2.5vw + 0.25rem, var(--space-2xl));
 
   &:focus {
     outline: none;
