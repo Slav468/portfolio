@@ -1,0 +1,12 @@
+@use '@/shared/styles/mixins' as *;
+
+.note {
+  margin: 0 0 var(--space-md);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  justify-content: flex-start;
+}

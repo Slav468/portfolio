@@ -3,6 +3,7 @@ import { ROUTES } from '@/shared/config';
 import { ButtonLink, PageHeader, PageSection, Reveal } from '@/shared/ui';
 import { ContactCtaCard } from './ContactCtaCard';
 import { ContactsCard } from './ContactsCard';
+import { ResumeCard } from './ResumeCard';
 import { SocialsCard } from './SocialsCard';
 import styles from './contact-page.module.scss';
 
@@ -27,6 +28,9 @@ export function ContactPage() {
         </Reveal>
         <Reveal delay={200}>
           <ContactCtaCard />
+        </Reveal>
+        <Reveal delay={300}>
+          <ResumeCard />
         </Reveal>
       </div>
 
