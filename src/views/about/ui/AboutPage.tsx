@@ -67,14 +67,20 @@ export function AboutPage() {
 
             <div className={styles.heroPhotoCol}>
               {profile.photo ? (
-                <img
-                  className={styles.heroPhoto}
-                  src={withBasePath(profile.photo)}
-                  alt=""
-                  width={320}
-                  height={320}
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    srcSet={withBasePath(profile.photo.replace(/\.jpg$/, '.webp'))}
+                    type="image/webp"
+                  />
+                  <img
+                    className={styles.heroPhoto}
+                    src={withBasePath(profile.photo)}
+                    alt=""
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                  />
+                </picture>
               ) : (
                 <IconSlot size="3.5rem" className={styles.heroAvatar}>
                   <UserIcon />
