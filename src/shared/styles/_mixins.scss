@@ -102,6 +102,9 @@ $breakpoints: (
   background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-purple));
 }
 
+// clip: rect(0 0 0 0) вместо clip-path: inset(50%) — Chrome пропускает
+// полностью обрезанные clip-path-элементы в табуляции, и skip-link
+// становится недостижим с клавиатуры
 @mixin visually-hidden {
   position: absolute;
   width: 1px;
@@ -109,7 +112,7 @@ $breakpoints: (
   margin: -1px;
   padding: 0;
   overflow: hidden;
-  clip-path: inset(50%);
+  clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
 }

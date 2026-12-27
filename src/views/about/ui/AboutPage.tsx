@@ -29,7 +29,7 @@ export function AboutPage() {
       <div className={styles.stack}>
         {/* Хиро-карточка без Reveal: внутри LCP-фото, а JS-гейт на видимость
             добавлял ~6с render delay до гидрации */}
-        <Card as="section" variant="panel" className={styles.heroCard} aria-labelledby="about-heading">
+        <Card as="section" variant="panel" className={styles.heroCard}>
             <div className={styles.heroContent}>
               <PageHeader
                 titleId="about-heading"

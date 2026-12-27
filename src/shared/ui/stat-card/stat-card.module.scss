@@ -135,7 +135,8 @@
 .description {
   font-size: 0.75rem;
   line-height: 1.4;
-  color: var(--color-text-muted);
+  // muted не проходит контраст на фоне карточки (axe: 2.34:1) — secondary проходит
+  color: var(--color-text-secondary);
 
   @include down(sm) {
     display: none;

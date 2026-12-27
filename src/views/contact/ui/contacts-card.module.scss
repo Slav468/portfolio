@@ -63,7 +63,8 @@
   min-width: 5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-text-muted);
+  // muted не проходит контраст (axe: 3.27:1) — secondary проходит
+  color: var(--color-text-secondary);
 }
 
 .link {
