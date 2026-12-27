@@ -18,7 +18,7 @@ export interface ProjectCoverProps {
  * поверх и закрывает заглушку, когда загрузилась).
  *
  * Картинка — настоящий <img> внутри <picture>: webp с fallback на jpg,
- * адаптивные размеры (640w для мобильных, 1280w для десктопа), нативный
+ * адаптивные размеры (960w / 1170w / 1280w), нативный
  * lazy-loading вне первого экрана.
  */
 export function ProjectCover({ project, className, priority = false, sizes }: ProjectCoverProps) {
@@ -26,13 +26,14 @@ export function ProjectCover({ project, className, priority = false, sizes }: Pr
   const jpg = withBasePath(project.image);
   const webp = withBasePath(`${base}.webp`);
   const webp960 = withBasePath(`${base}-960.webp`);
+  const webp1170 = withBasePath(`${base}-1170.webp`);
 
   return (
     <div className={cx(styles.cover, className)} role="img" aria-label={`Обложка проекта «${project.title}»`}>
       <picture className={styles.coverImage}>
         <source
           type="image/webp"
-          srcSet={`${webp960} 960w, ${webp} 1280w`}
+          srcSet={`${webp960} 960w, ${webp1170} 1170w, ${webp} 1280w`}
           sizes={sizes ?? '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 33vw'}
         />
         <img
