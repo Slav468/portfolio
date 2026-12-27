@@ -65,7 +65,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
         <PageHeader titleId="project-title" title={title} description={shortDescription} />
 
         <div className={styles.content}>
-          <ProjectCover project={project} className={styles.cover} priority />
+          <ProjectCover project={project} className={styles.cover} priority sizes="(max-width: 1023px) 92vw, 66vw" />
           <Reveal delay={REVEAL_STAGGER_MS} className={styles.info}>
             <section aria-labelledby="project-stack-heading">
               <SectionHeading id="project-stack-heading">Используемые технологии</SectionHeading>

@@ -8,6 +8,8 @@ export interface ProjectCoverProps {
   className?: string;
   /** Обложка в первом экране: грузится сразу и с высоким приоритетом */
   priority?: boolean;
+  /** Ширина слота для выбора размера браузером (srcset sizes). По умолчанию — ячейка сетки */
+  sizes?: string;
 }
 
 /**
@@ -15,17 +17,24 @@ export interface ProjectCoverProps {
  * символом `</>` (слои фона в project-cover.module.scss: картинка лежит
  * поверх и закрывает заглушку, когда загрузилась).
  *
- * Картинка — настоящий <img> внутри <picture>: webp с fallback на jpg и
- * нативный lazy-loading вне первого экрана.
+ * Картинка — настоящий <img> внутри <picture>: webp с fallback на jpg,
+ * адаптивные размеры (640w для мобильных, 1280w для десктопа), нативный
+ * lazy-loading вне первого экрана.
  */
-export function ProjectCover({ project, className, priority = false }: ProjectCoverProps) {
+export function ProjectCover({ project, className, priority = false, sizes }: ProjectCoverProps) {
+  const base = project.image.replace(/\.jpg$/, '');
   const jpg = withBasePath(project.image);
-  const webp = withBasePath(project.image.replace(/\.jpg$/, '.webp'));
+  const webp = withBasePath(`${base}.webp`);
+  const webp960 = withBasePath(`${base}-960.webp`);
 
   return (
     <div className={cx(styles.cover, className)} role="img" aria-label={`Обложка проекта «${project.title}»`}>
       <picture className={styles.coverImage}>
-        <source srcSet={webp} type="image/webp" />
+        <source
+          type="image/webp"
+          srcSet={`${webp960} 960w, ${webp} 1280w`}
+          sizes={sizes ?? '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 33vw'}
+        />
         <img
           src={jpg}
           alt=""
