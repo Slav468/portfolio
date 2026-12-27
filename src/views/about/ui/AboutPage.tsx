@@ -61,6 +61,8 @@ export function AboutPage() {
                   </ul>
                 </div>
               </div>
+
+              <DownloadCvButtons links={cvLinks} className={styles.heroActions} />
             </div>
 
             <div className={styles.heroPhotoCol}>
@@ -99,10 +101,6 @@ export function AboutPage() {
 
         <Reveal>
           <SkillsSection groups={skills} />
-        </Reveal>
-
-        <Reveal>
-          <DownloadCvButtons links={cvLinks} />
         </Reveal>
       </div>
     </PageSection>
