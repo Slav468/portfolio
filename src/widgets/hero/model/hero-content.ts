@@ -1,7 +1,7 @@
 import { projects } from '@/entities/project';
 import { ROUTES } from '@/shared/config';
 
-export type HeroStatIcon = 'projects' | 'years' | 'tech' | 'quality';
+export type HeroStatIcon = 'projects' | 'years' | 'tech' | 'apps';
 
 export interface HeroStat {
   value: string;
@@ -19,7 +19,7 @@ export const HERO_CONTENT = {
     'Сейчас — AI-first frontend в digital-агентстве «Комета»: промпт-инжиниринг для SEO и клиентские сайты. ' +
     'Собрал 5 приложений на Next.js 16 / React 19 / TypeScript — от fullstack-видеоплатформы до приложения с авторизацией и ролями.',
   primaryCta: { label: 'Проекты', href: ROUTES.projects },
-  githubCta: { label: 'ГитХаб', href: 'https://github.com/Slav468' },
+  githubCta: { label: 'GitHub', href: 'https://github.com/Slav468' },
 } as const;
 
 /** Технологии для плавающих иконок на фоне (порядок = порядок слотов). */
@@ -52,15 +52,15 @@ export const HERO_STATS: readonly HeroStat[] = [
     icon: 'years',
   },
   {
-    value: '15+',
-    label: 'Технологий',
-    description: 'React, TS, Next, SCSS, Vite и др.',
+    value: '40+',
+    label: 'Технологий и инструментов',
+    description: 'React, TypeScript, Next.js, SCSS, BEM, PostgreSQL и др.',
     icon: 'tech',
   },
   {
-    value: '100%',
-    label: 'Качество кода',
-    description: 'Типизация, линтинг, тесты, a11y',
-    icon: 'quality',
+    value: '5',
+    label: 'Личных приложений',
+    description: 'На Next.js 16 / React 19 / TypeScript',
+    icon: 'apps',
   },
 ];

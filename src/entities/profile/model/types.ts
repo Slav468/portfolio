@@ -55,6 +55,8 @@ export interface Profile {
   shortName: string;
   role: string;
   location: string;
+  /** Фото в /public — для блока представления на «Обо мне» */
+  photo?: string;
   /** Краткое представление (страница «Контакты») */
   summary: string;
   /** Полное описание (страница «Обо мне») */

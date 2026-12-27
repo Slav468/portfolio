@@ -1,16 +1,18 @@
 import type { CvLink } from './types';
 
+// Порядок: русская версия — основная; файлы на английском подписаны явно,
+// чтобы было видно язык и объём каждого
 export const cvLinks: CvLink[] = [
   {
+    href: '/Sergey_Scoromnik_CV_HHru.pdf',
+    label: 'Резюме на русском',
+  },
+  {
     href: '/Sergey_Scoromnik_CV.pdf',
-    label: 'скачать полное резюме (CV)',
+    label: 'CV на английском (краткое)',
   },
   {
     href: '/Sergey_Scoromnik_CV_EN_FULL.pdf',
-    label: 'скачать CV на английском',
-  },
-  {
-    href: '/Sergey_Scoromnik_CV_HHru.pdf',
-    label: 'резюме для hh.ru',
+    label: 'CV на английском (полное)',
   },
 ];

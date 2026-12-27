@@ -24,6 +24,15 @@
   box-shadow: 0 0 1.5rem accent(40%);
 }
 
+// Фотография вместо заглушки: тот же внешний размер, что у аватара-заглушки
+.photo {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 1.5rem accent(40%);
+}
+
 .text {
   display: flex;
   flex-direction: column;

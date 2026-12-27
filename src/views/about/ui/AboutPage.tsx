@@ -38,7 +38,12 @@ export function AboutPage() {
         </Reveal>
 
         <Reveal>
-          <ProfileIntro name={profile.fullName} role={profile.role} location={profile.location} />
+          <ProfileIntro
+            name={profile.fullName}
+            role={profile.role}
+            location={profile.location}
+            photo={profile.photo}
+          />
         </Reveal>
 
         <Reveal>

@@ -2,13 +2,13 @@ import type { ReactNode } from 'react';
 import {
   BackgroundBlobs,
   BookOpenIcon,
+  BriefcaseIcon,
   ButtonLink,
   ClockIcon,
   CodeIcon,
   FloatingIcons,
   IconSlot,
   Reveal,
-  ShieldCheckIcon,
   StatCard,
   TechIcon,
 } from '@/shared/ui';
@@ -21,7 +21,7 @@ const STAT_ICONS: Record<HeroStatIcon, ReactNode> = {
   projects: <BookOpenIcon />,
   years: <ClockIcon />,
   tech: <CodeIcon />,
-  quality: <ShieldCheckIcon />,
+  apps: <BriefcaseIcon />,
 };
 
 const STAT_STAGGER_MS = 150;

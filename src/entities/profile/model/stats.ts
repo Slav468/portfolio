@@ -18,8 +18,8 @@ export const profileStats: ProfileStat[] = [
     description: 'На Next.js 16 / React 19 / TypeScript',
   },
   {
-    number: '15+',
-    label: 'Технологий',
-    description: 'JavaScript, TypeScript, React, SCSS, BEM, Git и др.',
+    number: '40+',
+    label: 'Технологий и инструментов',
+    description: 'React, TypeScript, Next.js, SCSS, BEM, PostgreSQL и др.',
   },
 ];

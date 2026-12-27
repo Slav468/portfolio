@@ -30,6 +30,7 @@ export const profile: Profile = {
   shortName: 'Сергей Скоромник',
   role: 'Frontend-разработчик',
   location: 'Минск, Беларусь',
+  photo: '/images/profile-photo.jpg',
   summary: SUMMARY,
   bio: SUMMARY + DETAILS,
 };
