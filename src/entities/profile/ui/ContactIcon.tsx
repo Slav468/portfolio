@@ -4,6 +4,7 @@ import type { ContactIconName, SocialIconName } from '../model/types';
 
 import facebook from '@/shared/assets/icons/social/facebook.svg';
 import github from '@/shared/assets/icons/tech/github.svg';
+import hh from '@/shared/assets/icons/social/hh.svg';
 import instagram from '@/shared/assets/icons/social/instagram.svg';
 import linkedin from '@/shared/assets/icons/social/linkedin.svg';
 import telegram from '@/shared/assets/icons/social/telegram.svg';
@@ -24,6 +25,7 @@ const BRAND_ICONS: Record<SocialIconName, SvgComponent> = {
   vk,
   instagram,
   facebook,
+  hh,
 };
 
 export interface ContactIconProps {

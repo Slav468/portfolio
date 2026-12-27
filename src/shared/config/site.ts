@@ -2,7 +2,8 @@ export const SITE = {
   name: 'Сергей Скоромник',
   title: 'Сергей Скоромник — frontend-разработчик',
   titleTemplate: '%s | Сергей Скоромник',
-  description: 'Портфолио frontend-разработчика',
+  description:
+    'Портфолио frontend-разработчика: React, Next.js, TypeScript, AI-first подход. Коммерческие проекты и пет-проекты на актуальном стеке.',
   locale: 'ru_RU',
   lang: 'ru',
   // Публикуется как static export в project-сайт GitHub Pages; тот же basePath — в next.config.ts

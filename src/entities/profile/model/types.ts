@@ -41,7 +41,7 @@ export interface ContactItem {
   icon: ContactIconName;
 }
 
-export type SocialIconName = 'telegram' | 'linkedin' | 'github' | 'vk' | 'instagram' | 'facebook';
+export type SocialIconName = 'telegram' | 'linkedin' | 'github' | 'vk' | 'instagram' | 'facebook' | 'hh';
 
 export interface SocialLink {
   name: string;

@@ -15,10 +15,9 @@ export const HERO_CONTENT = {
   kicker: 'Frontend-разработчик',
   title: 'Сергей Скоромник',
   description:
-    'Специализируюсь на создании современных веб-интерфейсов с помощью React, TypeScript и CSS (SCSS). ' +
-    'Разрабатываю доступные и высокопроизводительные решения для цифровых продуктов. ' +
-    'Имею опыт работы с Next, Zustand, Tailwind CSS и современными стандартами веб-разработки. ' +
-    'Создаю интерфейсы, которые сочетают эстетику, функциональность и отличный UX.',
+    '3,5 года коммерческой разработки: интернет-магазины, каталоги, корпоративные сайты и конструктор сайтов. ' +
+    'Сейчас — AI-first frontend в digital-агентстве «Комета»: промпт-инжиниринг для SEO и клиентские сайты. ' +
+    'Собрал 5 приложений на Next.js 16 / React 19 / TypeScript — от fullstack-видеоплатформы до приложения с авторизацией и ролями.',
   primaryCta: { label: 'Проекты', href: ROUTES.projects },
   githubCta: { label: 'ГитХаб', href: 'https://github.com/Slav468' },
 } as const;
@@ -47,7 +46,7 @@ export const HERO_STATS: readonly HeroStat[] = [
     icon: 'projects',
   },
   {
-    value: '3+',
+    value: '3,5',
     label: 'Лет опыта',
     description: 'Коммерческая разработка с августа 2023 года',
     icon: 'years',

@@ -2,6 +2,36 @@ import type { ExperienceItem } from './types';
 
 export const experience: ExperienceItem[] = [
   {
+    id: 'exp-cometa',
+    role: 'Frontend Developer (AI-First)',
+    company: 'Комета — digital-агентство',
+    period: 'Октябрь 2026 — настоящее время',
+    location: 'Минск, Беларусь',
+    stack: 'Промпт-инжиниринг, AI-инструменты, HTML, CSS, JavaScript, Git',
+    description:
+      'Digital-агентство «Комета»: поисковое продвижение, SMM, разработка и поддержка сайтов клиентов. Работаю как самозанятый. ' +
+      'Промпт-инжиниринг для поискового продвижения: готовлю ТЗ для SEO-статей с применением AI-инструментов — около 200 техзаданий ' +
+      'под поисковые запросы для клиентов агентства (BENESQUE, Сильвер Паркет, Яснополе, Зубами щёлк, WONDERDOM и др.). ' +
+      'Поддержка и доработка клиентских сайтов: сборка новых сайтов, вёрстка и доработка разделов (каталоги, страницы услуг, лендинги), ' +
+      'правки контента и интеграции — 50+ задач на проектах WONDERDOM, Никадент, СпецДемонтаж и др.',
+  },
+  {
+    id: 'exp-personal',
+    role: 'Frontend Developer (React / Next.js)',
+    company: 'Личные проекты',
+    period: 'Июль 2026 — настоящее время',
+    location: 'Минск, Беларусь',
+    stack: 'TypeScript, Next.js App Router, React 19, PostgreSQL, Drizzle ORM, Prisma, next-auth, Tailwind CSS, TanStack Query, Zustand, Vitest, Node.js',
+    description:
+      'Пет-проекты на актуальном стеке React/Next.js — все на TypeScript и Next.js App Router. ' +
+      'YouTube Clone — fullstack-видеоплатформа на Next.js 16: PostgreSQL + Drizzle ORM (11 таблиц), серверные действия, ' +
+      'загрузка видео в S3 по presigned-URL, TanStack Query, Zustand, тесты Vitest и Testing Library. ' +
+      '«Татарская кухня» — приложение с рецептами: Prisma 7, PostgreSQL, авторизация next-auth 5 с ролями (JWT), Tailwind CSS 4, деплой на Vercel. ' +
+      'Сайт-портфолио — Next.js 16 / React 19, SCSS Modules, Feature-Sliced Design, Vitest, автодеплой GitHub Actions. ' +
+      'QR Work — генератор и сканер QR-кодов на React 19 + React Router 7 (Vite). ' +
+      'Frontend AI Framework — CLI-инструмент для AI-агентов, Node.js/TypeScript.',
+  },
+  {
     id: 'exp-1',
     role: 'Frontend-разработчик',
     company: 'ЧУП Компания Яр (yar-studio.com)',
