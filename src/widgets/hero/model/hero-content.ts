@@ -17,7 +17,7 @@ export const HERO_CONTENT = {
   description:
     '3,5 года коммерческой разработки: интернет-магазины, каталоги, корпоративные сайты и конструктор сайтов. ' +
     'Сейчас — AI-first frontend в digital-агентстве «Комета»: промпт-инжиниринг для SEO и клиентские сайты. ' +
-    'Собрал 5 приложений на Next.js 16 / React 19 / TypeScript — от fullstack-видеоплатформы до приложения с авторизацией и ролями. ' +
+    'Собрал 5 приложений на актуальном стеке React и Next.js — от fullstack-видеоплатформы до приложения с авторизацией и ролями. ' +
     'Работаю из Минска — удалённо и в офисе.',
   primaryCta: { label: 'Проекты', href: ROUTES.projects },
   githubCta: { label: 'GitHub', href: 'https://github.com/Slav468' },
@@ -61,7 +61,7 @@ export const HERO_STATS: readonly HeroStat[] = [
   {
     value: '5',
     label: 'Личных приложений',
-    description: 'На Next.js 16 / React 19 / TypeScript',
+    description: 'На актуальном стеке React и Next.js',
     icon: 'apps',
   },
 ];

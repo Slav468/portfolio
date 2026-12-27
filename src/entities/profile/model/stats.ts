@@ -15,7 +15,7 @@ export const profileStats: ProfileStat[] = [
   {
     number: '5',
     label: 'Личных приложений',
-    description: 'На Next.js 16 / React 19 / TypeScript',
+    description: 'На актуальном стеке React и Next.js',
   },
   {
     number: '40+',

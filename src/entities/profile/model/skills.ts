@@ -6,7 +6,7 @@ export const skills: SkillGroup[] = [
     title: 'Frontend',
     items: [
       'React',
-      'Next.js 16',
+      'Next.js',
       'TypeScript',
       'JavaScript (ES6+)',
       'Zustand',
