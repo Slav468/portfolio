@@ -14,6 +14,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang={SITE.lang} className={cx(inter.variable, jetbrainsMono.variable)} suppressHydrationWarning>
       <body>
+        {/* Страница всегда открывается с верха: браузер не должен
+            восстанавливать прежнюю прокрутку после перезагрузки */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "history.scrollRestoration='manual'" }}
+        />
         <AppProviders>
           <AppShell>{children}</AppShell>
         </AppProviders>
