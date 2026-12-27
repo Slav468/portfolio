@@ -47,7 +47,7 @@ export const HERO_STATS: readonly HeroStat[] = [
   },
   {
     value: '3,5',
-    label: 'Лет опыта',
+    label: 'Года опыта',
     description: 'Коммерческая разработка с августа 2023 года',
     icon: 'years',
   },

@@ -9,7 +9,7 @@ export const profileStats: ProfileStat[] = [
   },
   {
     number: '3,5',
-    label: 'Лет опыта',
+    label: 'Года опыта',
     description: 'Коммерческая разработка с августа 2023 года',
   },
   {
