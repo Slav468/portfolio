@@ -13,6 +13,7 @@ export const rootMetadata: Metadata = {
     description: SITE.description,
     locale: SITE.locale,
     type: 'website',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: SITE.name }],
   },
 };
 
