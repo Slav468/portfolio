@@ -7,13 +7,14 @@ import { ThemeToggle } from '@/features/theme-toggle';
 import { ROUTES } from '@/shared/config';
 import { cx } from '@/shared/lib';
 import { CodeIcon } from '@/shared/ui';
-import { useEscapeKey, useHideOnScroll, useScrollLock } from '@/shared/lib/hooks';
+import { useEscapeKey, useHideOnScroll, useScrolled, useScrollLock } from '@/shared/lib/hooks';
 import { NAV_LINKS, isActiveLink } from '../model/nav-links';
 import styles from './header.module.scss';
 
 export function Header() {
   const pathname = usePathname();
   const hiddenByScroll = useHideOnScroll();
+  const scrolled = useScrolled();
 
   // Меню закрывается при смене страницы: запоминаем путь, для которого оно открыто
   const [openedAt, setOpenedAt] = useState<string | null>(null);
@@ -24,7 +25,13 @@ export function Header() {
   useEscapeKey(menuOpen, closeMenu);
 
   return (
-    <header className={cx(styles.header, hiddenByScroll && !menuOpen && styles.hidden)}>
+    <header
+      className={cx(
+        styles.header,
+        scrolled && styles.scrolled,
+        hiddenByScroll && !menuOpen && styles.hidden
+      )}
+    >
       <div className={styles.wrapper}>
         <Link href={ROUTES.home} className={styles.logoLink} aria-label="На главную">
           <span className={styles.logoIcon}>
