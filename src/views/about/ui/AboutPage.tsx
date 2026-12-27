@@ -27,15 +27,18 @@ export function AboutPage() {
   return (
     <PageSection labelledBy="about-heading" blobs={3}>
       <div className={styles.stack}>
+        <Reveal>
+          <PageHeader
+            titleId="about-heading"
+            kicker={profile.role}
+            title="Обо мне"
+            className={styles.header}
+          />
+        </Reveal>
+
         <div className={styles.introGrid}>
           <Reveal>
-            <PageHeader
-              titleId="about-heading"
-              kicker={profile.role}
-              title="Обо мне"
-              description={profile.bio}
-              className={styles.header}
-            />
+            <p className={styles.bio}>{profile.bio}</p>
           </Reveal>
 
           <Reveal delay={100}>

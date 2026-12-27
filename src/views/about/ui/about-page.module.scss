@@ -24,6 +24,23 @@
   }
 }
 
+// Текст представления: на широких экранах — в две колонки, чтобы
+// строка заполнялась целиком и рядом с карточкой не оставалось пустоты
+.bio {
+  margin: 0;
+  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  white-space: pre-line;
+
+  @include up(xl) {
+    column-count: 2;
+    column-gap: var(--space-2xl);
+    column-rule: 1px solid var(--color-border);
+    column-fill: balance;
+  }
+}
+
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
