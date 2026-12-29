@@ -1,3 +1,5 @@
+import { experienceYears } from '@/shared/lib';
+
 import type { ProfileStat } from './types';
 
 export const profileStats: ProfileStat[] = [
@@ -8,7 +10,7 @@ export const profileStats: ProfileStat[] = [
     description: 'В портфолио: коммерческие и личные проекты',
   },
   {
-    number: '3,5',
+    number: experienceYears(),
     label: 'Года опыта',
     description: 'Коммерческая разработка с августа 2023 года',
   },

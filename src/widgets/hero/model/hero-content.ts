@@ -1,5 +1,6 @@
 import { projects } from '@/entities/project';
 import { ROUTES } from '@/shared/config';
+import { experienceYears } from '@/shared/lib';
 
 export type HeroStatIcon = 'projects' | 'years' | 'tech' | 'apps';
 
@@ -47,7 +48,7 @@ export const HERO_STATS: readonly HeroStat[] = [
     icon: 'projects',
   },
   {
-    value: '3,5',
+    value: experienceYears(),
     label: 'Года опыта',
     description: 'Коммерческая разработка с августа 2023 года',
     icon: 'years',
