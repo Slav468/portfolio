@@ -1,6 +1,13 @@
 .card {
   display: flex;
   gap: var(--space-md);
+  height: 100%;
+}
+
+// Обёртка-ссылка: курс с сертификатом открывает документ в новой вкладке
+.link {
+  display: block;
+  text-decoration: none;
 }
 
 .icon {
@@ -25,4 +32,9 @@
   margin: 0;
   font-size: 0.8125rem;
   color: var(--color-text-muted);
+}
+
+.certificate {
+  font-weight: 600;
+  color: var(--color-accent-cyan);
 }

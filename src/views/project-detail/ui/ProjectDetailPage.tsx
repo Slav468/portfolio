@@ -141,6 +141,9 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           <ButtonLink href={ROUTES.projects} variant="text">
             ← Назад к проектам
           </ButtonLink>
+          <ButtonLink href={ROUTES.home} variant="text" className={styles.homeLink}>
+            ← Вернуться на главную
+          </ButtonLink>
         </footer>
       </article>
     </PageSection>

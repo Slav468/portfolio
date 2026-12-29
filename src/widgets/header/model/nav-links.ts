@@ -8,6 +8,7 @@ export interface NavLink {
 export const NAV_LINKS: readonly NavLink[] = [
   { label: 'Обо мне', href: ROUTES.about },
   { label: 'Проекты', href: ROUTES.projects },
+  { label: 'Сертификаты', href: ROUTES.certificates },
   { label: 'Контакты', href: ROUTES.contact },
 ];
 

@@ -1,0 +1,49 @@
+@use '@/shared/styles/mixins' as *;
+
+@include keyframes-fade-in-up;
+
+// Парящая круглая кнопка в правом нижнем углу — как стеклянные панели хедера
+.button {
+  @include glass-panel;
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-normal);
+
+  @include motion-ok {
+    animation: fadeInUp 0.25s ease-out;
+  }
+
+  &:hover {
+    border-color: var(--color-accent-cyan);
+    color: var(--color-accent-cyan);
+
+    @include motion-ok {
+      transform: translateY(-0.25rem);
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @include down(sm) {
+    right: var(--space-md);
+    bottom: var(--space-md);
+  }
+}

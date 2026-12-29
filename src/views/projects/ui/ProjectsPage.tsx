@@ -1,5 +1,7 @@
 import { getAllProjects, ProjectGrid } from '@/entities/project';
-import { PageHeader, PageSection } from '@/shared/ui';
+import { ROUTES } from '@/shared/config';
+import { ButtonLink, PageHeader, PageSection } from '@/shared/ui';
+import styles from './projects-page.module.scss';
 
 const PROJECTS_DESCRIPTION =
   'Проекты frontend-разработчика: коммерческие интернет-магазины, каталоги и корпоративные сайты — ' +
@@ -15,6 +17,9 @@ export function ProjectsPage() {
         description={PROJECTS_DESCRIPTION}
       />
       <ProjectGrid projects={getAllProjects()} eagerCount={3} />
+      <ButtonLink href={ROUTES.home} variant="text" className={styles.back}>
+        ← Вернуться на главную
+      </ButtonLink>
     </PageSection>
   );
 }

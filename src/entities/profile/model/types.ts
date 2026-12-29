@@ -13,6 +13,18 @@ export interface EducationItem {
   id: string;
   course: string;
   year: number;
+  /** Файл сертификата в /public — если указан, карточка курса открывает его в новой вкладке */
+  certificate?: string;
+}
+
+export interface Certificate {
+  id: string;
+  course: string;
+  /** Организация: Udemy, RS School, GeekBrains */
+  org: string;
+  year: number;
+  /** Оригинал в /public/certificates; миниатюра .webp с тем же именем — в thumbs/ */
+  file: string;
 }
 
 export interface SkillGroup {

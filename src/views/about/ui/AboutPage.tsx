@@ -1,5 +1,6 @@
 import { projects } from '@/entities/project';
 import {
+  certificates,
   cvLinks,
   education,
   experience,
@@ -7,7 +8,10 @@ import {
   profileStats,
   skills,
 } from '@/entities/profile';
+import { CertificateGalleryHost } from '@/features/certificate-gallery';
 import { DownloadCvButtons } from '@/features/download-cv';
+import { ROUTES } from '@/shared/config';
+import { ButtonLink } from '@/shared/ui';
 import { withBasePath } from '@/shared/config';
 import {
   Card,
@@ -116,7 +120,20 @@ export function AboutPage() {
         <Reveal>
           <SkillsSection groups={skills} />
         </Reveal>
+
+        <ButtonLink href={ROUTES.home} variant="text" className={styles.back}>
+          ← Вернуться на главную
+        </ButtonLink>
       </div>
+
+      {/* Один попап на страницу: клики по карточкам курсов подставляют
+          сертификат в него динамически через `certificate-open` */}
+      <CertificateGalleryHost
+        items={certificates.map((cert) => ({
+          file: cert.file,
+          caption: `${cert.course} — ${cert.org} · ${cert.year}`,
+        }))}
+      />
     </PageSection>
   );
 }

@@ -26,6 +26,17 @@
   }
 }
 
+@mixin keyframes-fade-in {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
 @mixin keyframes-fade-in-up {
   @keyframes fadeInUp {
     from {
