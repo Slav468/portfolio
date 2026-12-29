@@ -96,6 +96,15 @@ $breakpoints: (
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+
+  // background-clip: text на дробном DPR (зум браузера 90%, системные 125%)
+  // срезает верх глифов в Chrome — откатываемся на сплошной цвет акцента
+  @media (min-resolution: 0.5dppx) and (max-resolution: 0.99dppx),
+         (min-resolution: 1.01dppx) and (max-resolution: 1.99dppx) {
+    background: none;
+    color: var(--color-accent-cyan);
+    -webkit-text-fill-color: currentColor;
+  }
 }
 
 @mixin gradient-bg {
